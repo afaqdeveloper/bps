@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beacon Public School — Fee Dashboard</title>
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --grid-border: #d8e0ea;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent-fee: #1d4ed8;
+      --accent-paid: #047857;
+      --accent-balance: #b45309;
+      --accent-students: #4338ca;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --sticky-name-left: 34px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.is-resizing {
+      cursor: col-resize;
+      user-select: none;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+
+    .status-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+    }
+
+    .status-bar.is-loading .status-dot {
+      background: #f59e0b;
+    }
+
+    .status-bar.is-error {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .status-bar.is-error .status-dot {
+      background: var(--danger);
+    }
+
+    /* Toolbar / Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      min-width: 200px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 14px;
+    }
+
+    input[type="search"],
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: var(--radius-md);
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+    }
+
+    input[type="search"] {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    select {
+      padding: 10px 32px 10px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      min-width: 170px;
+    }
+
+    input[type="search"]:focus,
+    select:focus,
+    button:focus-visible {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    input:disabled,
+    select:disabled,
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: #94a3b8;
+    }
+
+    /* Metric Cards - Hidden via Option 1 */
+    .cards {
+      display: none;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--card-accent, var(--primary));
+    }
+
+    .card--students { --card-accent: var(--accent-students); }
+    .card--fee { --card-accent: var(--accent-fee); }
+    .card--paid { --card-accent: var(--accent-paid); }
+    .card--balance { --card-accent: var(--accent-balance); }
+
+    .card-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .card select {
+      width: 100%;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      background: var(--surface-subtle);
+      border-color: var(--border);
+      border-radius: var(--radius-sm);
+      min-width: 0;
+    }
+
+    .value {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .card--paid .value { color: var(--accent-paid); }
+    .card--balance .value { color: var(--accent-balance); }
+
+    /* Column Picker Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.panel {
+      padding: 14px 20px;
+      margin-bottom: 18px;
+    }
+
+    details summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 600;
+      color: var(--text);
+      user-select: none;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details summary::after {
+      content: "Show options";
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after {
+      content: "Hide options";
+    }
+
+    .panel-body {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .panel-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .column-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .column-picker label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .column-picker label:hover {
+      border-color: var(--border-strong);
+      background: #f1f5f9;
+    }
+
+    .column-picker input[type="checkbox"] {
+      accent-color: var(--primary);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    /* Table Meta & Scroll Container */
+    .table-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-bottom: none;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .table-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .table-meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-reset-widths {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-reset-widths:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .table-wrap {
+      position: relative;
+      overflow: auto;
+      max-height: 68vh;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: fit-content;
+      min-width: 100%;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--surface);
+    }
+
+    th, td {
+      border-right: 1px solid var(--grid-border);
+      border-bottom: 1px solid var(--grid-border);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    th:last-child,
+    td:last-child {
+      border-right: none;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1.5px solid var(--border-strong);
+      z-index: 2;
+    }
+
+    td {
+      padding: 9px 14px;
+      text-align: left;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      color: #1e293b;
+      background: var(--surface);
+      transition: background-color 0.12s ease;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #fafcff;
+    }
+
+    tbody tr:hover td {
+      background: var(--primary-soft);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Draggable Column Resize Handle */
+    .col-resizer {
+      position: absolute;
+      top: 0;
+      right: -3px;
+      width: 7px;
+      height: 100%;
+      cursor: col-resize;
+      z-index: 5;
+      touch-action: none;
+    }
+
+    .col-resizer::after {
+      content: "";
+      position: absolute;
+      top: 20%;
+      bottom: 20%;
+      left: 3px;
+      width: 1px;
+      background: transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    th:hover .col-resizer::after,
+    .col-resizer.is-active::after {
+      background: var(--primary);
+      width: 2px;
+    }
+
+    /* Sticky S.No. column on horizontal scroll */
+    th.col-sno,
+    td.col-sno {
+      position: sticky;
+      left: 0;
+      padding-left: 8px;
+      padding-right: 8px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    th.col-sno {
+      z-index: 4;
+      background: #f1f5f9;
+    }
+
+    td.col-sno {
+      z-index: 2;
+    }
+
+    tbody tr:nth-child(even) td.col-sno {
+      background: #fafcff;
+    }
+
+    tbody tr:hover td.col-sno {
+      background: #eff6ff;
+    }
+
+    /* Sticky Name column right beside S.No. on horizontal scroll */
+    th.col-name,
+    td.col-name {
+      position: sticky;
+      left: var(--sticky-name-left);
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 2px 0 5px -2px rgba(15, 23, 42, 0.14);
+    }
+
+    th.col-name {
+      z-index: 3;
+      background: #f1f5f9;
+    }
+
+    td.col-name {
+      z-index: 1;
+    }
+
+    tbody tr:nth-child(even) td.col-name {
+      background: #fafcff;
+    }
+
+    tbody tr:hover td.col-name {
+      background: #e8f0fe;
+    }
+
+    .col-num,
+    th.col-num {
+      text-align: right;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-style: italic;
+      border-right: none;
+    }
+
+    /* Large Screens: Larger font size and generous column sizing */
+    @media (min-width: 1280px) {
+      .container {
+        max-width: 1640px;
+        padding: 28px 28px 52px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      th {
+        font-size: 13px;
+        padding: 13px 18px;
+        letter-spacing: 0.05em;
+      }
+
+      td {
+        font-size: 16px;
+        padding: 12px 18px;
+      }
+
+      .table-meta {
+        font-size: 13.5px;
+        padding: 12px 18px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Mobile Screens: Ultra-compact column width and padding */
+    @media (max-width: 640px) {
+      .container {
+        padding: 10px 8px 24px;
+      }
+
+      .topbar {
+        padding: 12px 14px;
+        border-radius: var(--radius-md);
+      }
+
+      h1 {
+        font-size: 18px;
+      }
+
+      .status-bar {
+        width: 100%;
+        border-radius: var(--radius-md);
+      }
+
+      .status-text {
+        white-space: normal;
+      }
+
+      .controls {
+        margin: 10px 0;
+      }
+
+      .search-wrap,
+      select,
+      .btn-primary {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+
+      .btn-primary {
+        justify-content: center;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin: 10px 0;
+      }
+
+      .card {
+        padding: 12px 14px;
+        border-radius: var(--radius-md);
+      }
+
+      .value {
+        font-size: 23px;
+      }
+
+      details.panel {
+        padding: 10px 12px;
+        border-radius: var(--radius-md);
+        margin-bottom: 10px;
+      }
+
+      .table-meta {
+        padding: 7px 8px;
+        font-size: 11px;
+        border-radius: var(--radius-md) var(--radius-md) 0 0;
+      }
+
+      .table-wrap {
+        max-height: 64vh;
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+      }
+
+      th {
+        padding: 5px 4px;
+        font-size: 9px;
+        letter-spacing: 0;
+      }
+
+      td {
+        padding: 5px 4px;
+        font-size: 10.5px;
+      }
+
+      th.col-sno,
+      td.col-sno {
+        padding-left: 3px;
+        padding-right: 3px;
+      }
+
+      th.col-name,
+      td.col-name {
+        padding-left: 4px;
+        padding-right: 4px;
+      }
+
+      .col-resizer {
+        width: 10px;
+        right: -5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <div class="brand-eyebrow">Accounts &amp; Billing</div>
+        <h1>Beacon Public School — Fee Dashboard</h1>
+      </div>
+
+      <div id="statusBar" class="status-bar is-loading" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status" class="status-text">Connecting to Google Sheets…</span>
+      </div>
+    </header>
+
+    <div class="controls">
+      <button id="refreshButton" class="btn-primary" type="button">
+        <span aria-hidden="true">↻</span>
+        <span>Refresh now</span>
+      </button>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="Search student name, class, or record…" disabled>
+      </div>
+
+      <select id="classFilter" aria-label="Filter by class" disabled>
+        <option value="">All classes</option>
+      </select>
+    </div>
+
+    <section class="cards" aria-label="Summary metrics">
+      <div class="card card--students">
+        <div class="card-label">Students shown</div>
+        <div class="value" id="studentCount">—</div>
+      </div>
+
+      <div class="card card--fee">
+        <div class="card-label">Current Month Total Fee</div>
+        <select id="balanceColumn" aria-label="Select fee column" disabled></select>
+        <div class="value" id="balanceTotal">—</div>
+      </div>
+
+      <div class="card card--paid">
+        <div class="card-label">Current Month Total Paid</div>
+        <select id="feeColumn" aria-label="Select paid column" disabled></select>
+        <div class="value" id="feeTotal">—</div>
+      </div>
+
+      <div class="card card--balance">
+        <div class="card-label">Total Balance</div>
+        <select id="totalBalanceColumn" aria-label="Select total balance column" disabled></select>
+        <div class="value" id="totalBalance">—</div>
+      </div>
+    </section>
+
+    <details class="panel">
+      <summary>Table columns — Fee_Remining_List_All</summary>
+      <div class="panel-body">
+        <div class="panel-actions">
+          <button id="selectAll" class="btn-secondary" type="button" disabled>Select all</button>
+          <button id="selectNone" class="btn-secondary" type="button" disabled>Select none</button>
+        </div>
+        <div id="columnPicker" class="column-picker"></div>
+      </div>
+    </details>
+
+    <div class="table-meta">
+      <span id="tableSummary">Showing <strong>0</strong> rows</span>
+      <div class="table-meta-actions">
+        <span>Drag column edges to resize · S.No. &amp; Name pinned</span>
+        <button id="resetWidthsBtn" class="btn-reset-widths" type="button">Auto-fit widths</button>
+      </div>
+    </div>
+
+    <div class="panel table-wrap">
+      <table id="feeTable">
+        <colgroup id="tableColGroup"></colgroup>
+        <thead><tr id="tableHead"></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SHEET_URL =
+      "https://docs.google.com/spreadsheets/d/1y-B5xENfTkGZFZIa9juL7vw6pqgYwv2z/edit";
+
+    const SUMMARY_SHEET_NAME = "Std_Fee_Detail";
+    const TABLE_SHEET_NAME = "Fee_Remining_List_All";
+    const AUTO_REFRESH_MS = 60 * 1000;
+
+    // Set these to the exact column headings in Std_Fee_Detail.
+    // If a heading isn't found, the code chooses the first non-S.No. column.
+    const DEFAULT_FEE_COLUMN = "dec";
+    const DEFAULT_PAID_COLUMN = "dec-paid";
+    const DEFAULT_BALANCE_COLUMN = "dec-balance";
+
+    const $ = id => document.getElementById(id);
+
+    const searchInput = $("search");
+    const classFilter = $("classFilter");
+    const columnPicker = $("columnPicker");
+    const status = $("status");
+    const statusBar = $("statusBar");
+
+    let summaryRecords = [];
+    let summaryHeaders = [];
+    let tableRecords = [];
+    let tableHeaders = [];
+    const customColumnWidths = new Map();
+
+    function setStatus(message, state = "ready") {
+      status.textContent = message;
+      statusBar.classList.remove("is-loading", "is-error");
+      if (state === "loading") statusBar.classList.add("is-loading");
+      if (state === "error") statusBar.classList.add("is-error");
+    }
+
+    function clean(value) {
+      return value == null ? "" : String(value).trim();
+    }
+
+    function headerKey(value) {
+      return String(value ?? "")
+        .replace(/\u00a0/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
+
+    function isSerialNumberHeader(header) {
+      const key = headerKey(header).replace(/[.\s]/g, "");
+      return ["sno", "serialno", "serialnumber", "srno"].includes(key);
+    }
+
+    function isNameHeader(header) {
+      const key = headerKey(header);
+      return ["name", "student name", "studentname", "full name", "fullname"].includes(key) ||
+        /(^|\s)(student\s+)?name$/.test(key);
+    }
+
+    function findHeader(headers, name) {
+      const target = headerKey(name);
+      return headers.find(header => headerKey(header) === target);
+    }
+
+    function getSpreadsheetId(url) {
+      const match = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+      if (!match) {
+        throw new Error("The Google Sheets link is invalid. Check GOOGLE_SHEET_URL.");
+      }
+      return match[1];
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"' && inQuotes && next === '"') {
+          cell += '"';
+          i++;
+        } else if (char === '"') {
+          inQuotes = !inQuotes;
+        } else if (char === "," && !inQuotes) {
+          row.push(cell);
+          cell = "";
+        } else if ((char === "\n" || char === "\r") && !inQuotes) {
+          if (char === "\r" && next === "\n") i++;
+          row.push(cell);
+          rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += char;
+        }
+      }
+
+      if (cell.length || row.length) {
+        row.push(cell);
+        rows.push(row);
+      }
+
+      return rows;
+    }
+
+    function csvToRecords(csvText, sheetName) {
+      const rows = parseCsv(csvText)
+        .filter(row => row.some(value => String(value).trim() !== ""));
+
+      if (!rows.length) {
+        throw new Error(`No data found in worksheet "${sheetName}".`);
+      }
+
+      const headers = rows[0].map(value => String(value).trim());
+
+      if (!headers.some(Boolean)) {
+        throw new Error(`No headers found in worksheet "${sheetName}".`);
+      }
+
+      const records = rows.slice(1).map(row => {
+        const record = {};
+        headers.forEach((header, index) => {
+          if (header) record[header] = row[index] ?? "";
+        });
+        return record;
+      }).filter(record =>
+        Object.values(record).some(value => String(value).trim() !== "")
+      );
+
+      if (!records.length) {
+        throw new Error(`No data rows found in worksheet "${sheetName}".`);
+      }
+
+      // Exclude any S.No. column from the sheet so S.No. is generated dynamically by logic
+      const filteredHeaders = headers.filter(header => header && !isSerialNumberHeader(header));
+
+      return { headers: filteredHeaders, records };
+    }
+
+    async function fetchSheet(spreadsheetId, sheetName) {
+      const url =
+        `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq` +
+        `?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}` +
+        `&_=${Date.now()}`;
+
+      const response = await fetch(url, { cache: "no-store" });
+
+      if (!response.ok) {
+        throw new Error(
+          `Could not fetch "${sheetName}". Check sharing settings and the tab name.`
+        );
+      }
+
+      const csv = await response.text();
+
+      if (/^\s*<(?:!DOCTYPE html|html)/i.test(csv)) {
+        throw new Error(
+          `Google Sheets did not return CSV for "${sheetName}". Make the sheet accessible to viewers.`
+        );
+      }
+
+      return csvToRecords(csv, sheetName);
+    }
+
+    function number(value) {
+      const parsed = Number(String(value ?? "").replace(/[$,\s]/g, ""));
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function isNumericColumn(rows, header) {
+      const nonEmpty = rows
+        .map(row => clean(row[header]))
+        .filter(val => val !== "");
+      if (!nonEmpty.length) return false;
+      const numericCount = nonEmpty.filter(val => {
+        const cleaned = val.replace(/[$€£¥₹,\s()-]/g, "");
+        return cleaned !== "" && Number.isFinite(Number(cleaned));
+      }).length;
+      return numericCount / nonEmpty.length >= 0.7;
+    }
+
+    function money(value) {
+      return new Intl.NumberFormat("en", {
+        maximumFractionDigits: 2
+      }).format(value);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[character]));
+    }
+
+    function getViewportTier() {
+      const w = window.innerWidth;
+      if (w <= 640) return "mobile";
+      if (w >= 1280) return "large";
+      return "desktop";
+    }
+
+    function computeAutoWidth(colKey, label, rows) {
+      const tier = getViewportTier();
+      const charPx = tier === "mobile" ? 6.2 : tier === "large" ? 9.6 : 8.2;
+      const padPx = tier === "mobile" ? 10 : tier === "large" ? 38 : 30;
+      const minW = tier === "mobile" ? 26 : tier === "large" ? 72 : 52;
+      const maxW = tier === "mobile" ? 150 : tier === "large" ? 420 : 300;
+
+      if (colKey === "__sno__") {
+        const digits = Math.max(2, String(rows.length || 1).length);
+        return tier === "mobile"
+          ? Math.max(24, digits * 6.5 + 8)
+          : tier === "large"
+          ? Math.max(54, digits * 9.5 + 24)
+          : Math.max(40, digits * 8 + 16);
+      }
+
+      let maxLen = clean(label).length;
+      const sampleLimit = Math.min(rows.length, 300);
+      for (let i = 0; i < sampleLimit; i++) {
+        const valLen = clean(rows[i][label]).length;
+        if (valLen > maxLen) maxLen = valLen;
+      }
+
+      const estimated = Math.round(maxLen * charPx + padPx);
+      return Math.max(minW, Math.min(maxW, estimated));
+    }
+
+    function applyColumnWidths(colDescriptors, rows) {
+      const colGroup = $("tableColGroup");
+      let totalWidth = 0;
+
+      colGroup.innerHTML = colDescriptors.map(col => {
+        const width = customColumnWidths.has(col.key)
+          ? customColumnWidths.get(col.key)
+          : computeAutoWidth(col.key, col.label, rows);
+        totalWidth += width;
+        return `<col data-col-key="${escapeHtml(col.key)}" style="width: ${width}px;">`;
+      }).join("");
+
+      $("feeTable").style.width = `${totalWidth}px`;
+      requestAnimationFrame(updateStickyNameOffset);
+    }
+
+    function updateStickyNameOffset() {
+      const snoHeader = $("tableHead").querySelector(".col-sno");
+      const offset = snoHeader ? snoHeader.getBoundingClientRect().width : 0;
+      document.documentElement.style.setProperty("--sticky-name-left", `${offset}px`);
+    }
+
+    function attachResizeHandlers() {
+      $("tableHead").querySelectorAll(".col-resizer").forEach(handle => {
+        handle.addEventListener("pointerdown", event => {
+          event.preventDefault();
+          event.stopPropagation();
+
+          const colKey = handle.dataset.colKey;
+          const th = handle.parentElement;
+          const colEl = $("tableColGroup").querySelector(
+            `col[data-col-key="${CSS.escape(colKey)}"]`
+          );
+          if (!th || !colEl) return;
+
+          const startX = event.clientX;
+          const startWidth = th.getBoundingClientRect().width;
+          const minWidth = window.innerWidth <= 640 ? 22 : 36;
+
+          document.body.classList.add("is-resizing");
+          handle.classList.add("is-active");
+
+          const onMove = moveEvent => {
+            const delta = moveEvent.clientX - startX;
+            const nextWidth = Math.max(minWidth, Math.round(startWidth + delta));
+            const prevWidth = parseFloat(colEl.style.width) || startWidth;
+            customColumnWidths.set(colKey, nextWidth);
+            colEl.style.width = `${nextWidth}px`;
+
+            const currentTableWidth = parseFloat($("feeTable").style.width) || $("feeTable").scrollWidth;
+            $("feeTable").style.width = `${Math.max(0, currentTableWidth + (nextWidth - prevWidth))}px`;
+
+            if (colKey === "__sno__") {
+              updateStickyNameOffset();
+            }
+          };
+
+          const onUp = () => {
+            document.removeEventListener("pointermove", onMove);
+            document.removeEventListener("pointerup", onUp);
+            document.removeEventListener("pointercancel", onUp);
+            document.body.classList.remove("is-resizing");
+            handle.classList.remove("is-active");
+          };
+
+          document.addEventListener("pointermove", onMove);
+          document.addEventListener("pointerup", onUp);
+          document.addEventListener("pointercancel", onUp);
+        });
+      });
+    }
+
+    async function loadGoogleSheet() {
+      $("refreshButton").disabled = true;
+      setStatus("Fetching data from Google Sheets…", "loading");
+
+      try {
+        const spreadsheetId = getSpreadsheetId(GOOGLE_SHEET_URL);
+
+        const [summary, table] = await Promise.all([
+          fetchSheet(spreadsheetId, SUMMARY_SHEET_NAME),
+          fetchSheet(spreadsheetId, TABLE_SHEET_NAME)
+        ]);
+
+        summaryRecords = summary.records;
+        summaryHeaders = summary.headers;
+        tableRecords = table.records;
+        tableHeaders = table.headers;
+
+        populateClasses();
+        populateSumColumns();
+        createColumnPicker();
+
+        searchInput.disabled = false;
+
+        setStatus(
+          `Updated ${new Date().toLocaleTimeString()} · ` +
+          `${summaryRecords.length} summary rows · ` +
+          `${tableRecords.length} table rows`,
+          "ready"
+        );
+
+        render();
+      } catch (error) {
+        setStatus(error.message, "error");
+      } finally {
+        $("refreshButton").disabled = false;
+      }
+    }
+
+    function populateClasses() {
+      const classHeader = findHeader(tableHeaders, "class");
+      const classes = classHeader
+        ? [...new Set(
+            tableRecords.map(row => clean(row[classHeader])).filter(Boolean)
+          )].sort((a, b) => a.localeCompare(b))
+        : [];
+
+      const previousClass = classFilter.value;
+
+      classFilter.innerHTML =
+        '<option value="">All classes</option>' +
+        classes.map(value =>
+          `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`
+        ).join("");
+
+      if (classes.includes(previousClass)) {
+        classFilter.value = previousClass;
+      }
+
+      classFilter.disabled = classes.length === 0;
+    }
+
+    function populateSumColumns() {
+      const selects = [
+        $("balanceColumn"),
+        $("feeColumn"),
+        $("totalBalanceColumn")
+      ];
+
+      const options = summaryHeaders.map(header =>
+        `<option value="${escapeHtml(header)}">${escapeHtml(header)}</option>`
+      ).join("");
+
+      selects.forEach(select => {
+        const previousValue = select.value;
+        select.innerHTML = options;
+        select.disabled = summaryHeaders.length === 0;
+
+        if (
+          summaryHeaders.includes(previousValue) &&
+          !isSerialNumberHeader(previousValue)
+        ) {
+          select.value = previousValue;
+        }
+      });
+
+      const chooseColumn = (selectId, preferredName) => {
+        const select = $(selectId);
+        const preferred = findHeader(summaryHeaders, preferredName);
+
+        if (preferred && !isSerialNumberHeader(preferred)) {
+          select.value = preferred;
+          return;
+        }
+
+        const firstNonSerial = summaryHeaders.find(
+          header => !isSerialNumberHeader(header)
+        );
+
+        if (firstNonSerial) {
+          select.value = firstNonSerial;
+        } else if (summaryHeaders.length) {
+          select.selectedIndex = 0;
+        }
+      };
+
+      chooseColumn("balanceColumn", DEFAULT_FEE_COLUMN);
+      chooseColumn("feeColumn", DEFAULT_PAID_COLUMN);
+      chooseColumn("totalBalanceColumn", DEFAULT_BALANCE_COLUMN);
+    }
+
+    function createColumnPicker() {
+      const previouslyChecked = new Set(
+        [...columnPicker.querySelectorAll("input[type=\"checkbox\"]")]
+          .filter(input => input.checked)
+          .map(input => input.value)
+      );
+
+      const hasPreviousSelection = previouslyChecked.size > 0;
+
+      columnPicker.innerHTML = tableHeaders.map((header, index) => {
+        const isChecked = hasPreviousSelection
+          ? previouslyChecked.has(header)
+          : true; // Default all visible
+
+        return `
+          <label>
+            <input type="checkbox" value="${escapeHtml(header)}" ${isChecked ? "checked" : ""}>
+            <span>${escapeHtml(header)}</span>
+          </label>
+        `;
+      }).join("");
+
+      $("selectAll").disabled = tableHeaders.length === 0;
+      $("selectNone").disabled = tableHeaders.length === 0;
+    }
+
+    function getSelectedTableHeaders() {
+      const checkboxes = columnPicker.querySelectorAll("input[type=\"checkbox\"]");
+      if (!checkboxes.length) return tableHeaders;
+      return [...checkboxes].filter(cb => cb.checked).map(cb => cb.value);
+    }
+
+    function computeSummaryMetrics(filteredTableRows) {
+      // Students shown count
+      $("studentCount").textContent = filteredTableRows.length;
+
+      // Calculate totals based on selection if summary records are available
+      const getSumForColumn = (selectId) => {
+        const col = $(selectId).value;
+        if (!col || !summaryRecords.length) return null;
+        
+        // Match students or sum across records
+        let total = 0;
+        let matched = 0;
+        
+        // Find name or identifier columns to match table rows
+        const nameHeader = findHeader(summaryHeaders, "name") || summaryHeaders[0];
+        const tableNameHeader = findHeader(tableHeaders, "name");
+
+        filteredTableRows.forEach(row => {
+          const studentName = tableNameHeader ? clean(row[tableNameHeader]) : "";
+          const match = summaryRecords.find(sumRow => 
+            clean(sumRow[nameHeader]).toLowerCase() === studentName.toLowerCase()
+          );
+          if (match) {
+            total += number(match[col]);
+            matched++;
+          }
+        });
+
+        return matched > 0 ? total : null;
+      };
+
+      const balanceTotal = getSumForColumn("balanceColumn");
+      $("balanceTotal").textContent = balanceTotal !== null ? money(balanceTotal) : "—";
+
+      const feeTotal = getSumForColumn("feeColumn");
+      $("feeTotal").textContent = feeTotal !== null ? money(feeTotal) : "—";
+
+      const totalBalance = getSumForColumn("totalBalanceColumn");
+      $("totalBalance").textContent = totalBalance !== null ? money(totalBalance) : "—";
+    }
+
+    function render() {
+      const query = clean(searchInput.value).toLowerCase();
+      const selectedClass = classFilter.value;
+      const nameHeader = findHeader(tableHeaders, "name");
+      const classHeader = findHeader(tableHeaders, "class");
+
+      const filtered = tableRecords.filter(row => {
+        if (selectedClass && classHeader && clean(row[classHeader]) !== selectedClass) {
+          return false;
+        }
+        if (!query) return true;
+        return Object.values(row).some(val => clean(val).toLowerCase().includes(query));
+      });
+
+      computeSummaryMetrics(filtered);
+
+      const activeHeaders = getSelectedTableHeaders();
+      const colDescriptors = [
+        { key: "__sno__", label: "S.No." },
+        ...(nameHeader && activeHeaders.includes(nameHeader) ? [{ key: nameHeader, label: nameHeader }] : []),
+        ...activeHeaders
+          .filter(h => h !== nameHeader)
+          .map(h => ({ key: h, label: h }))
+      ];
+
+      applyColumnWidths(colDescriptors, filtered);
+
+      // Render Table Head
+      $("tableHead").innerHTML = colDescriptors.map(col => {
+        const isSno = col.key === "__sno__";
+        const isName = col.key === nameHeader;
+        const className = [
+          isSno ? "col-sno" : "",
+          isName ? "col-name" : "",
+          isNumericColumn(filtered, col.key) && !isSno ? "col-num" : ""
+        ].filter(Boolean).join(" ");
+
+        return `
+          <th ${className ? `class="${className}"` : ""}>
+            <span>${escapeHtml(col.label)}</span>
+            <div class="col-resizer" data-col-key="${escapeHtml(col.key)}"></div>
+          </th>
+        `;
+      }).join("");
+
+      // Render Table Body
+      if (!filtered.length) {
+        $("tableBody").innerHTML = `
+          <tr>
+            <td class="empty-state" colspan="${colDescriptors.length}">
+              No records found matching your search or filter.
+            </td>
+          </tr>
+        `;
+      } else {
+        $("tableBody").innerHTML = filtered.map((row, index) => {
+          return `
+            <tr>
+              ${colDescriptors.map(col => {
+                const isSno = col.key === "__sno__";
+                const isName = col.key === nameHeader;
+                const className = [
+                  isSno ? "col-sno" : "",
+                  isName ? "col-name" : "",
+                  isNumericColumn(filtered, col.key) && !isSno ? "col-num" : ""
+                ].filter(Boolean).join(" ");
+
+                const val = isSno ? index + 1 : (row[col.key] ?? "");
+                return `<td ${className ? `class="${className}"` : ""} title="${escapeHtml(val)}">${escapeHtml(val)}</td>`;
+              }).join("")}
+            </tr>
+          `;
+        }).join("");
+      }
+
+      $("tableSummary").innerHTML = `Showing <strong>${filtered.length}</strong> of ${tableRecords.length} rows`;
+      attachResizeHandlers();
+    }
+
+    // Event Listeners
+    $("refreshButton").addEventListener("click", loadGoogleSheet);
+    searchInput.addEventListener("input", render);
+    classFilter.addEventListener("change", render);
+
+    $("balanceColumn").addEventListener("change", () => computeSummaryMetrics(tableRecords));
+    $("feeColumn").addEventListener("change", () => computeSummaryMetrics(tableRecords));
+    $("totalBalanceColumn").addEventListener("change", () => computeSummaryMetrics(tableRecords));
+
+    columnPicker.addEventListener("change", render);
+
+    $("selectAll").addEventListener("click", () => {
+      columnPicker.querySelectorAll("input[type=\"checkbox\"]").forEach(cb => cb.checked = true);
+      render();
+    });
+
+    $("selectNone").addEventListener("click", () => {
+      columnPicker.querySelectorAll("input[type=\"checkbox\"]").forEach(cb => cb.checked = false);
+      render();
+    });
+
+    $("resetWidthsBtn").addEventListener("click", () => {
+      customColumnWidths.clear();
+      render();
+    });
+
+    // Initial Load
+    loadGoogleSheet();
+    setInterval(loadGoogleSheet, AUTO_REFRESH_MS);
+  </script>
+</body>
+</html>
