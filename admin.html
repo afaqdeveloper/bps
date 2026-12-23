@@ -32,13 +32,12 @@
       --sticky-name-left: 34px;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
       font-size: 14px;
       line-height: 1.5;
       background: var(--bg);
@@ -57,7 +56,6 @@
       padding: 24px 20px 44px;
     }
 
-    /* Header */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -115,9 +113,7 @@
       flex-shrink: 0;
     }
 
-    .status-bar.is-loading .status-dot {
-      background: #f59e0b;
-    }
+    .status-bar.is-loading .status-dot { background: #f59e0b; }
 
     .status-bar.is-error {
       background: var(--danger-soft);
@@ -125,11 +121,8 @@
       color: var(--danger);
     }
 
-    .status-bar.is-error .status-dot {
-      background: var(--danger);
-    }
+    .status-bar.is-error .status-dot { background: var(--danger); }
 
-    /* Toolbar / Controls */
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -154,13 +147,12 @@
       font-size: 14px;
     }
 
-    input[type="search"],
-    select,
-    button {
+    input[type="search"], select, button {
       font-family: inherit;
       font-size: 14px;
       border-radius: var(--radius-md);
-      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease,
+        box-shadow 0.15s ease, color 0.15s ease;
     }
 
     input[type="search"] {
@@ -179,18 +171,14 @@
       min-width: 170px;
     }
 
-    input[type="search"]:focus,
-    select:focus,
-    button:focus-visible {
+    input[type="search"]:focus, select:focus, button:focus-visible {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
     }
 
-    input:disabled,
-    select:disabled,
-    button:disabled {
-      opacity: 0.55;
+    input:disabled, select:disabled, button:disabled {
+      opacity: 0.65;
       cursor: not-allowed;
     }
 
@@ -227,7 +215,6 @@
       border-color: #94a3b8;
     }
 
-    /* Metric Cards */
     .cards {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -297,7 +284,6 @@
     .card--paid .value { color: var(--accent-paid); }
     .card--balance .value { color: var(--accent-balance); }
 
-    /* Column Picker Panel */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -322,9 +308,7 @@
       user-select: none;
     }
 
-    details summary::-webkit-details-marker {
-      display: none;
-    }
+    details summary::-webkit-details-marker { display: none; }
 
     details summary::after {
       content: "Show options";
@@ -337,9 +321,7 @@
       flex-shrink: 0;
     }
 
-    details[open] summary::after {
-      content: "Hide options";
-    }
+    details[open] summary::after { content: "Hide options"; }
 
     .panel-body {
       padding-top: 14px;
@@ -384,7 +366,6 @@
       cursor: pointer;
     }
 
-    /* Table Meta & Scroll Container */
     .table-meta {
       display: flex;
       align-items: center;
@@ -455,10 +436,7 @@
       text-overflow: ellipsis;
     }
 
-    th:last-child,
-    td:last-child {
-      border-right: none;
-    }
+    th:last-child, td:last-child { border-right: none; }
 
     th {
       position: sticky;
@@ -485,19 +463,10 @@
       transition: background-color 0.12s ease;
     }
 
-    tbody tr:nth-child(even) td {
-      background: #fafcff;
-    }
+    tbody tr:nth-child(even) td { background: #fafcff; }
+    tbody tr:hover td { background: var(--primary-soft); }
+    tbody tr:last-child td { border-bottom: none; }
 
-    tbody tr:hover td {
-      background: var(--primary-soft);
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Draggable Column Resize Handle */
     .col-resizer {
       position: absolute;
       top: 0;
@@ -526,9 +495,7 @@
       width: 2px;
     }
 
-    /* Sticky S.No. column on horizontal scroll */
-    th.col-sno,
-    td.col-sno {
+    th.col-sno, td.col-sno {
       position: sticky;
       left: 0;
       padding-left: 8px;
@@ -543,21 +510,11 @@
       background: #f1f5f9;
     }
 
-    td.col-sno {
-      z-index: 2;
-    }
+    td.col-sno { z-index: 2; }
+    tbody tr:nth-child(even) td.col-sno { background: #fafcff; }
+    tbody tr:hover td.col-sno { background: #eff6ff; }
 
-    tbody tr:nth-child(even) td.col-sno {
-      background: #fafcff;
-    }
-
-    tbody tr:hover td.col-sno {
-      background: #eff6ff;
-    }
-
-    /* Sticky Name column right beside S.No. on horizontal scroll */
-    th.col-name,
-    td.col-name {
+    th.col-name, td.col-name {
       position: sticky;
       left: var(--sticky-name-left);
       font-weight: 600;
@@ -570,22 +527,11 @@
       background: #f1f5f9;
     }
 
-    td.col-name {
-      z-index: 1;
-    }
+    td.col-name { z-index: 1; }
+    tbody tr:nth-child(even) td.col-name { background: #fafcff; }
+    tbody tr:hover td.col-name { background: #e8f0fe; }
 
-    tbody tr:nth-child(even) td.col-name {
-      background: #fafcff;
-    }
-
-    tbody tr:hover td.col-name {
-      background: #e8f0fe;
-    }
-
-    .col-num,
-    th.col-num {
-      text-align: right;
-    }
+    .col-num, th.col-num { text-align: right; }
 
     .empty-state {
       text-align: center;
@@ -595,16 +541,13 @@
       border-right: none;
     }
 
-    /* Large Screens: Larger font size and generous column sizing */
     @media (min-width: 1280px) {
       .container {
         max-width: 1640px;
         padding: 28px 28px 52px;
       }
 
-      h1 {
-        font-size: 25px;
-      }
+      h1 { font-size: 25px; }
 
       th {
         font-size: 13px;
@@ -624,49 +567,33 @@
     }
 
     @media (max-width: 1024px) {
-      .cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    /* Mobile Screens: Ultra-compact column width and padding */
     @media (max-width: 640px) {
-      .container {
-        padding: 10px 8px 24px;
-      }
+      .container { padding: 10px 8px 24px; }
 
       .topbar {
         padding: 12px 14px;
         border-radius: var(--radius-md);
       }
 
-      h1 {
-        font-size: 18px;
-      }
+      h1 { font-size: 18px; }
 
       .status-bar {
         width: 100%;
         border-radius: var(--radius-md);
       }
 
-      .status-text {
-        white-space: normal;
-      }
+      .status-text { white-space: normal; }
+      .controls { margin: 10px 0; }
 
-      .controls {
-        margin: 10px 0;
-      }
-
-      .search-wrap,
-      select,
-      .btn-primary {
+      .search-wrap, .controls > select, .btn-primary {
         width: 100%;
         flex: 1 1 100%;
       }
 
-      .btn-primary {
-        justify-content: center;
-      }
+      .btn-primary { justify-content: center; }
 
       .cards {
         grid-template-columns: 1fr;
@@ -679,9 +606,7 @@
         border-radius: var(--radius-md);
       }
 
-      .value {
-        font-size: 23px;
-      }
+      .value { font-size: 23px; }
 
       details.panel {
         padding: 10px 12px;
@@ -711,14 +636,12 @@
         font-size: 10.5px;
       }
 
-      th.col-sno,
-      td.col-sno {
+      th.col-sno, td.col-sno {
         padding-left: 3px;
         padding-right: 3px;
       }
 
-      th.col-name,
-      td.col-name {
+      th.col-name, td.col-name {
         padding-left: 4px;
         padding-right: 4px;
       }
@@ -753,7 +676,8 @@
 
       <div class="search-wrap">
         <span class="search-icon" aria-hidden="true">🔍</span>
-        <input id="search" type="search" placeholder="Search student name, class, or record…" disabled>
+        <input id="search" type="search"
+               placeholder="Search student name, class, or record…" disabled>
       </div>
 
       <select id="classFilter" aria-label="Filter by class" disabled>
@@ -769,19 +693,19 @@
 
       <div class="card card--fee">
         <div class="card-label">Current Month Total Fee</div>
-        <select id="balanceColumn" aria-label="Select fee column" disabled></select>
+        <select id="balanceColumn" aria-label="Fee column" disabled></select>
         <div class="value" id="balanceTotal">—</div>
       </div>
 
       <div class="card card--paid">
         <div class="card-label">Current Month Total Paid</div>
-        <select id="feeColumn" aria-label="Select paid column" disabled></select>
+        <select id="feeColumn" aria-label="Paid column" disabled></select>
         <div class="value" id="feeTotal">—</div>
       </div>
 
       <div class="card card--balance">
         <div class="card-label">Total Balance</div>
-        <select id="totalBalanceColumn" aria-label="Select total balance column" disabled></select>
+        <select id="totalBalanceColumn" aria-label="Total balance column" disabled></select>
         <div class="value" id="totalBalance">—</div>
       </div>
     </section>
@@ -800,7 +724,7 @@
     <div class="table-meta">
       <span id="tableSummary">Showing <strong>0</strong> rows</span>
       <div class="table-meta-actions">
-        <span>Drag column edges to resize · S.No. &amp; Name pinned</span>
+        <span>Search above · Drag column edges to resize · S.No. &amp; Name pinned</span>
         <button id="resetWidthsBtn" class="btn-reset-widths" type="button">Auto-fit widths</button>
       </div>
     </div>
@@ -822,11 +746,19 @@
     const TABLE_SHEET_NAME = "Fee_Remining_List_All";
     const AUTO_REFRESH_MS = 60 * 1000;
 
-    // Set these to the exact column headings in Std_Fee_Detail.
-    // If a heading isn't found, the code chooses the first non-S.No. column.
-    const DEFAULT_FEE_COLUMN = "dec";
-    const DEFAULT_PAID_COLUMN = "dec-paid";
-    const DEFAULT_BALANCE_COLUMN = "dec-balance";
+    // Columns used when "All classes" is selected.
+    const ALL_CLASS_COLUMNS = {
+      fee: "dec",
+      paid: "dec-paid",
+      balance: "dec-balance"
+    };
+
+    // Columns used when a particular class is selected.
+    const CLASS_COLUMNS = {
+      fee: "C.M.Fee",
+      paid: "C.M.Paid",
+      balance: "T.Balance"
+    };
 
     const $ = id => document.getElementById(id);
 
@@ -875,6 +807,11 @@
     function findHeader(headers, name) {
       const target = headerKey(name);
       return headers.find(header => headerKey(header) === target);
+    }
+
+    // Finds a heading without depending on capitalization or extra spaces.
+    function findConfiguredHeader(headers, configuredName) {
+      return findHeader(headers, configuredName);
     }
 
     function getSpreadsheetId(url) {
@@ -950,8 +887,9 @@
         throw new Error(`No data rows found in worksheet "${sheetName}".`);
       }
 
-      // Exclude any S.No. column from the sheet so S.No. is generated dynamically by logic
-      const filteredHeaders = headers.filter(header => header && !isSerialNumberHeader(header));
+      const filteredHeaders = headers.filter(
+        header => header && !isSerialNumberHeader(header)
+      );
 
       return { headers: filteredHeaders, records };
     }
@@ -990,11 +928,14 @@
       const nonEmpty = rows
         .map(row => clean(row[header]))
         .filter(val => val !== "");
+
       if (!nonEmpty.length) return false;
+
       const numericCount = nonEmpty.filter(val => {
         const cleaned = val.replace(/[$€£¥₹,\s()-]/g, "");
         return cleaned !== "" && Number.isFinite(Number(cleaned));
       }).length;
+
       return numericCount / nonEmpty.length >= 0.7;
     }
 
@@ -1039,6 +980,7 @@
 
       let maxLen = clean(label).length;
       const sampleLimit = Math.min(rows.length, 300);
+
       for (let i = 0; i < sampleLimit; i++) {
         const valLen = clean(rows[i][label]).length;
         if (valLen > maxLen) maxLen = valLen;
@@ -1056,6 +998,7 @@
         const width = customColumnWidths.has(col.key)
           ? customColumnWidths.get(col.key)
           : computeAutoWidth(col.key, col.label, rows);
+
         totalWidth += width;
         return `<col data-col-key="${escapeHtml(col.key)}" style="width: ${width}px;">`;
       }).join("");
@@ -1081,6 +1024,7 @@
           const colEl = $("tableColGroup").querySelector(
             `col[data-col-key="${CSS.escape(colKey)}"]`
           );
+
           if (!th || !colEl) return;
 
           const startX = event.clientX;
@@ -1094,15 +1038,17 @@
             const delta = moveEvent.clientX - startX;
             const nextWidth = Math.max(minWidth, Math.round(startWidth + delta));
             const prevWidth = parseFloat(colEl.style.width) || startWidth;
+
             customColumnWidths.set(colKey, nextWidth);
             colEl.style.width = `${nextWidth}px`;
 
-            const currentTableWidth = parseFloat($("feeTable").style.width) || $("feeTable").scrollWidth;
-            $("feeTable").style.width = `${Math.max(0, currentTableWidth + (nextWidth - prevWidth))}px`;
+            const currentTableWidth =
+              parseFloat($("feeTable").style.width) || $("feeTable").scrollWidth;
 
-            if (colKey === "__sno__") {
-              updateStickyNameOffset();
-            }
+            $("feeTable").style.width =
+              `${Math.max(0, currentTableWidth + (nextWidth - prevWidth))}px`;
+
+            if (colKey === "__sno__") updateStickyNameOffset();
           };
 
           const onUp = () => {
@@ -1138,10 +1084,13 @@
         tableHeaders = table.headers;
 
         populateClasses();
-        populateSumColumns();
         createColumnPicker();
-
         searchInput.disabled = false;
+
+        // Keep the card dropdowns disabled; their columns are automatic.
+        $("balanceColumn").disabled = true;
+        $("feeColumn").disabled = true;
+        $("totalBalanceColumn").disabled = true;
 
         setStatus(
           `Updated ${new Date().toLocaleTimeString()} · ` +
@@ -1181,55 +1130,6 @@
       classFilter.disabled = classes.length === 0;
     }
 
-    function populateSumColumns() {
-      const selects = [
-        $("balanceColumn"),
-        $("feeColumn"),
-        $("totalBalanceColumn")
-      ];
-
-      const options = summaryHeaders.map(header =>
-        `<option value="${escapeHtml(header)}">${escapeHtml(header)}</option>`
-      ).join("");
-
-      selects.forEach(select => {
-        const previousValue = select.value;
-        select.innerHTML = options;
-        select.disabled = summaryHeaders.length === 0;
-
-        if (
-          summaryHeaders.includes(previousValue) &&
-          !isSerialNumberHeader(previousValue)
-        ) {
-          select.value = previousValue;
-        }
-      });
-
-      const chooseColumn = (selectId, preferredName) => {
-        const select = $(selectId);
-        const preferred = findHeader(summaryHeaders, preferredName);
-
-        if (preferred && !isSerialNumberHeader(preferred)) {
-          select.value = preferred;
-          return;
-        }
-
-        const firstNonSerial = summaryHeaders.find(
-          header => !isSerialNumberHeader(header)
-        );
-
-        if (firstNonSerial) {
-          select.value = firstNonSerial;
-        } else if (summaryHeaders.length) {
-          select.selectedIndex = 0;
-        }
-      };
-
-      chooseColumn("balanceColumn", DEFAULT_FEE_COLUMN);
-      chooseColumn("feeColumn", DEFAULT_PAID_COLUMN);
-      chooseColumn("totalBalanceColumn", DEFAULT_BALANCE_COLUMN);
-    }
-
     function createColumnPicker() {
       const previouslyChecked = new Set(
         [...columnPicker.querySelectorAll(".column-checkbox:checked")]
@@ -1252,9 +1152,35 @@
       $("selectNone").disabled = false;
 
       columnPicker.querySelectorAll(".column-checkbox")
-        .forEach(checkbox =>
-          checkbox.addEventListener("change", renderTable)
-        );
+        .forEach(checkbox => checkbox.addEventListener("change", renderTable));
+    }
+
+    function getSummaryColumns() {
+      const isAllClasses = !classFilter.value;
+
+      const configured = isAllClasses ? ALL_CLASS_COLUMNS : CLASS_COLUMNS;
+
+      return {
+        fee: findConfiguredHeader(summaryHeaders, configured.fee),
+        paid: findConfiguredHeader(summaryHeaders, configured.paid),
+        balance: findConfiguredHeader(summaryHeaders, configured.balance)
+      };
+    }
+
+    function setCardColumnLabels(columns) {
+      const settings = [
+        ["balanceColumn", columns.fee],
+        ["feeColumn", columns.paid],
+        ["totalBalanceColumn", columns.balance]
+      ];
+
+      settings.forEach(([selectId, header]) => {
+        const select = $(selectId);
+        select.innerHTML = header
+          ? `<option value="${escapeHtml(header)}">${escapeHtml(header)}</option>`
+          : '<option value="">Column not found</option>';
+        select.disabled = true;
+      });
     }
 
     function renderCards() {
@@ -1268,27 +1194,25 @@
         );
 
         const matchesClass = !selectedClass ||
-          !classHeader || clean(row[classHeader]) === selectedClass;
+          !classHeader ||
+          clean(row[classHeader]) === selectedClass;
 
         return matchesSearch && matchesClass;
       });
 
       $("studentCount").textContent = filtered.length;
 
-      const totalFor = selectId => {
-        const column = $(selectId).value;
+      const columns = getSummaryColumns();
+      setCardColumnLabels(columns);
 
-        if (!column || isSerialNumberHeader(column)) return 0;
-
-        return filtered.reduce(
-          (sum, row) => sum + number(row[column]),
-          0
-        );
+      const totalFor = header => {
+        if (!header) return 0;
+        return filtered.reduce((sum, row) => sum + number(row[header]), 0);
       };
 
-      $("balanceTotal").textContent = money(totalFor("balanceColumn"));
-      $("feeTotal").textContent = money(totalFor("feeColumn"));
-      $("totalBalance").textContent = money(totalFor("totalBalanceColumn"));
+      $("balanceTotal").textContent = money(totalFor(columns.fee));
+      $("feeTotal").textContent = money(totalFor(columns.paid));
+      $("totalBalance").textContent = money(totalFor(columns.balance));
     }
 
     function renderTable() {
@@ -1303,18 +1227,22 @@
       ].map(checkbox => checkbox.value);
 
       const filtered = tableRecords.filter(row => {
+        // Search across all table fields, including fields hidden from the display.
         const matchesSearch = !query || tableHeaders.some(header =>
           clean(row[header]).toLowerCase().includes(query)
         );
 
         const matchesClass = !selectedClass ||
-          !classHeader || clean(row[classHeader]) === selectedClass;
+          !classHeader ||
+          clean(row[classHeader]) === selectedClass;
 
         return matchesSearch && matchesClass;
       });
 
       const numericCols = new Set(
-        selectedHeaders.filter(h => !isNameHeader(h) && isNumericColumn(filtered, h))
+        selectedHeaders.filter(
+          header => !isNameHeader(header) && isNumericColumn(filtered, header)
+        )
       );
 
       const colDescriptors = [
@@ -1328,7 +1256,11 @@
           const classes = [];
           if (isNameHeader(header)) classes.push("col-name");
           if (numericCols.has(header)) classes.push("col-num");
-          const clsAttr = classes.length ? ` class="${classes.join(" ")}"` : "";
+
+          const clsAttr = classes.length
+            ? ` class="${classes.join(" ")}"`
+            : "";
+
           return `<th${clsAttr} title="${escapeHtml(header)}">${escapeHtml(header)}<span class="col-resizer" data-col-key="${escapeHtml(header)}" title="Drag to resize"></span></th>`;
         })
       ];
@@ -1356,18 +1288,23 @@
       }
 
       $("tableBody").innerHTML = filtered.map((row, index) => {
-        const serialNumber = index + 1;
         const cells = [
-          `<td class="col-sno">${serialNumber}</td>`,
+          `<td class="col-sno">${index + 1}</td>`,
           ...selectedHeaders.map(header => {
             const val = clean(row[header]);
             const classes = [];
+
             if (isNameHeader(header)) classes.push("col-name");
             if (numericCols.has(header)) classes.push("col-num");
-            const clsAttr = classes.length ? ` class="${classes.join(" ")}"` : "";
+
+            const clsAttr = classes.length
+              ? ` class="${classes.join(" ")}"`
+              : "";
+
             return `<td${clsAttr} title="${escapeHtml(val)}">${escapeHtml(val)}</td>`;
           })
         ];
+
         return `<tr>${cells.join("")}</tr>`;
       }).join("");
 
@@ -1399,11 +1336,8 @@
       renderTable();
     });
 
-    searchInput.addEventListener("input", render);
+    searchInput.addEventListener("input", renderTable);
     classFilter.addEventListener("change", render);
-    $("balanceColumn").addEventListener("change", renderCards);
-    $("feeColumn").addEventListener("change", renderCards);
-    $("totalBalanceColumn").addEventListener("change", renderCards);
 
     loadGoogleSheet();
     setInterval(loadGoogleSheet, AUTO_REFRESH_MS);
